@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amisha Gupta | Portfolio & Updates</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --accent-soft: #ccfbf1;
+      --accent-soft-text: #115e59;
+      --pinned-bg: #fef3c7;
+      --pinned-text: #92400e;
+      --streak-empty: #e2e8f0;
+      --streak-l1: #86efac;
+      --streak-l2: #22c55e;
+      --streak-l3: #15803d;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+      --accent-soft-text: #5eead4;
+      --pinned-bg: rgba(245, 158, 11, 0.18);
+      --pinned-text: #fcd34d;
+      --streak-empty: #334155;
+      --streak-l1: #166534;
+      --streak-l2: #16a34a;
+      --streak-l3: #4ade80;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+    }
+
+    .theme-toggle {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.06);
+    }
+
+    /* Container & Views */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / About View */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      background: var(--surface);
+      padding: 2.75rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-text h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .hero-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 3px solid var(--surface);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+      background: var(--surface-alt);
+    }
+
+    /* Updates View Header & Streak Card */
+    .streak-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .streak-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .streak-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .streak-badge {
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .streak-grid {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .streak-cell {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      background: var(--streak-empty);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .streak-cell:hover {
+      transform: scale(1.15);
+      z-index: 2;
+    }
+
+    .streak-cell[data-level="1"] { background: var(--streak-l1); }
+    .streak-cell[data-level="2"] { background: var(--streak-l2); }
+    .streak-cell[data-level="3"] { background: var(--streak-l3); }
+
+    .streak-legend {
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover, .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .pill:hover,
+    [data-theme="dark"] .pill.active {
+      color: #0f172a;
+    }
+
+    .sort-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Feed Cards */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .post-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .post-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+
+    .post-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .post-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-soft-text);
+    }
+
+    .badge-pinned {
+      background: var(--pinned-bg);
+      color: var(--pinned-text);
+    }
+
+    .post-content {
+      font-size: 0.98rem;
+      color: var(--text);
+      white-space: pre-line;
+      margin-bottom: 1rem;
+    }
+
+    .post-images {
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .post-images.multi {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .post-images img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .post-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      place-items: center;
+      z-index: 1000;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.75rem;
+        gap: 2rem;
+      }
+      .hero-image-wrap {
+        order: -1;
+      }
+      .hero-text h1 {
+        font-size: 1.8rem;
+      }
+      .streak-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+      }
+      .post-images.multi {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="switchView('about')">Amisha<span>.</span></div>
+      <nav class="nav-links">
+        <button class="nav-btn active" id="nav-about" onclick="switchView('about')">About</button>
+        <button class="nav-btn" id="nav-updates" onclick="switchView('updates')">Updates</button>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ABOUT VIEW -->
+    <section id="about-view" class="view active">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Hello, I'm Amisha Gupta!</h1>
+          <p>
+            I am an MBA student specializing in Human Resource Management at
+            <strong>Symbiosis Centre for Management and Human Resource Development (SCMHRD), Pune</strong>,
+            with a background in Information Science Engineering from BMS College of Engineering.
+          </p>
+          <p>
+            My professional journey combines technology, analytics, and people management. Through my
+            internship experience at <strong>Stravence Consulting</strong>, I gained practical exposure to
+            data analysis, reporting, performance insights, and business processes. This experience
+            strengthened my analytical thinking and inspired my interest in using data to support effective
+            HR decisions.
+          </p>
+          <p>
+            I am particularly interested in <strong>Human Resource Management, HR Business Partnering,
+            Talent Management, and HR Analytics</strong>. I enjoy understanding people, identifying
+            opportunities for improvement, and connecting people strategies with organizational goals.
+          </p>
+          <p>
+            I aspire to contribute to workplaces where people feel valued, supported, and empowered to
+            grow while creating meaningful business impact.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchView('updates')">View Updates & Achievements</button>
+            <a class="btn-secondary" href="https://www.linkedin.com/in/amisha-gupta-hr/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <img
+            src="assets/profile.jpg"
+            alt="Amisha Gupta"
+            class="hero-image"
+            onerror="this.src='https://via.placeholder.com/300x375?text=Amisha+Gupta'"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- UPDATES VIEW -->
+    <section id="updates-view" class="view">
+      <!-- Weekly Learning Streak -->
+      <div class="streak-card">
+        <div class="streak-header">
+          <div class="streak-title">Weekly Learning Streak (Last 16 Weeks)</div>
+          <div class="streak-badge" id="streak-counter">🔥 0-week streak</div>
+        </div>
+        <div class="streak-grid" id="streak-grid"></div>
+        <div class="streak-legend">
+          <span>Green = at least 1 update posted that week</span>
+          <span id="total-posts-label">0 total updates</span>
+        </div>
+      </div>
+
+      <!-- Filters & Sort -->
+      <div class="controls-bar">
+        <div class="filter-pills" id="filter-pills">
+          <button class="pill active" data-category="All">All</button>
+        </div>
+        <select class="sort-select" id="sort-select" aria-label="Sort posts">
+          <option value="newest">Most Recent First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+
+      <!-- Posts Feed -->
+      <div class="feed-list" id="feed-list">
+        <div class="empty-state">Loading updates...</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast & Lightbox -->
+  <div class="toast" id="toast">Link copied to clipboard!</div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <script>
+    // ---------- Theme Toggle ----------
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("portfolio-theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // ---------- View Switching ----------
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+      document.getElementById(`${viewName}-view`).classList.add("active");
+      document.getElementById(`nav-${viewName}`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- Data State ----------
+    let allPosts = [];
+    let activeCategory = "All";
+    let activeSort = "newest";
+
+    // Parse decoupled content.txt format: "id1: content1"
+    function parseContentFile(text) {
+      const map = {};
+      text.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#")) return;
+        const colonIdx = trimmed.indexOf(":");
+        if (colonIdx === -1) return;
+        const id = trimmed.slice(0, colonIdx).trim();
+        const body = trimmed.slice(colonIdx + 1).trim().replace(/\\n/g, "\n");
+        map[id] = body;
+      });
+      return map;
+    }
+
+    async function loadPosts() {
+      const feedList = document.getElementById("feed-list");
+      try {
+        const [metaRes, contentRes] = await Promise.all([
+          fetch("data/posts.json"),
+          fetch("data/content.txt")
+        ]);
+
+        if (!metaRes.ok || !contentRes.ok) {
+          throw new Error("Could not load data/posts.json or data/content.txt");
+        }
+
+        const metaList = await metaRes.json();
+        const contentText = await contentRes.text();
+        const contentMap = parseContentFile(contentText);
+
+        allPosts = metaList.map(post => ({
+          ...post,
+          content: contentMap[post.id] || ""
+        }));
+
+        buildCategoryPills();
+        renderStreak();
+        renderFeed();
+        handleHashNavigation();
+      } catch (err) {
+        feedList.innerHTML = `
+          <div class="empty-state">
+            Could not load updates. Make sure <code>data/posts.json</code> and <code>data/content.txt</code> exist
+            and you are viewing this on GitHub Pages or a local server (e.g., Live Server).
+          </div>
+        `;
+        console.error(err);
+      }
+    }
+
+    // ---------- Weekly Learning Streak (Monday - Sunday) ----------
+    function getStartOfWeek(date) {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      const day = d.getDay(); // 0 = Sun, 1 = Mon...
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function toWeekKey(date) {
+      const start = getStartOfWeek(date);
+      return `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+    }
+
+    function renderStreak() {
+      const grid = document.getElementById("streak-grid");
+      const counter = document.getElementById("streak-counter");
+      const totalLabel = document.getElementById("total-posts-label");
+
+      const weekCounts = {};
+      allPosts.forEach(p => {
+        const key = toWeekKey(new Date(p.date));
+        weekCounts[key] = (weekCounts[key] || 0) + 1;
+      });
+
+      const currentWeekStart = getStartOfWeek(new Date());
+      const weeks = [];
+      for (let i = 15; i >= 0; i--) {
+        const ws = new Date(currentWeekStart);
+        ws.setDate(ws.getDate() - i * 7);
+        const key = toWeekKey(ws);
+        const count = weekCounts[key] || 0;
+        weeks.push({ ws, key, count });
+      }
+
+      // Render 16 week squares
+      grid.innerHTML = weeks.map(w => {
+        const level = w.count === 0 ? 0 : w.count === 1 ? 1 : w.count === 2 ? 2 : 3;
+        const end = new Date(w.ws);
+        end.setDate(end.getDate() + 6);
+        const label = `${w.ws.toLocaleDateString("en-IN", { month: "short", day: "numeric" })} - ${end.toLocaleDateString("en-IN", { month: "short", day: "numeric" })}: ${w.count} post${w.count === 1 ? "" : "s"}`;
+        return `<div class="streak-cell" data-level="${level}" title="${label}"></div>`;
+      }).join("");
+
+      // Calculate current weekly streak (starting from this week; if empty, check last week)
+      let streak = 0;
+      let startIdx = weeks.length - 1;
+      if (weeks[startIdx].count === 0) startIdx--;
+      for (let i = startIdx; i >= 0; i--) {
+        if (weeks[i].count > 0) streak++;
+        else break;
+      }
+
+      counter.textContent = `🔥 ${streak}-week streak`;
+      totalLabel.textContent = `${allPosts.length} total update${allPosts.length === 1 ? "" : "s"}`;
+    }
+
+    // ---------- Filters & Sorting ----------
+    function buildCategoryPills() {
+      const container = document.getElementById("filter-pills");
+      const categories = ["All", ...new Set(allPosts.map(p => p.category).filter(Boolean))];
+      container.innerHTML = categories.map(cat =>
+        `<button class="pill ${cat === activeCategory ? "active" : ""}" data-category="${cat}">${cat}</button>`
+      ).join("");
+
+      container.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          container.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          renderFeed();
+        });
+      });
+    }
+
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      activeSort = e.target.value;
+      renderFeed();
+    });
+
+    // ---------- Render Feed ----------
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      return d.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderFeed() {
+      const feedList = document.getElementById("feed-list");
+
+      let filtered = activeCategory === "All"
+        ? [...allPosts]
+        : allPosts.filter(p => p.category === activeCategory);
+
+      // Pinned always on top, then sort by date
+      filtered.sort((a, b) => {
+        if (Boolean(a.pinned) !== Boolean(b.pinned)) {
+          return a.pinned ? -1 : 1;
+        }
+        const diff = new Date(b.date) - new Date(a.date);
+        return activeSort === "newest" ? diff : -diff;
+      });
+
+      if (filtered.length === 0) {
+        feedList.innerHTML = `<div class="empty-state">No updates found in this category yet.</div>`;
+        return;
+      }
+
+      feedList.innerHTML = filtered.map(post => {
+        const images = Array.isArray(post.images) ? post.images : [];
+        const imagesHtml = images.length
+          ? `<div class="post-images ${images.length > 1 ? "multi" : ""}">
+              ${images.map(src => `<img src="${src}" alt="Post photo" onclick="openLightbox('${src}')" loading="lazy" />`).join("")}
+            </div>`
+          : "";
+
+        return `
+          <article class="post-card" id="${post.id}">
+            <div class="post-header">
+              <div class="post-author">
+                <img
+                  src="assets/profile.jpeg"
+                  alt="Amisha Gupta"
+                  class="post-avatar"
+                  onerror="this.src='https://via.placeholder.com/44?text=AG'"
+                />
+                <div>
+                  <div class="author-name">Amisha Gupta</div>
+                  <div class="post-meta">MBA HRM @ SCMHRD · ${formatDate(post.date)}</div>
+                </div>
+              </div>
+              <div class="post-badges">
+                ${post.pinned ? `<span class="badge badge-pinned">📌 Pinned</span>` : ""}
+                ${post.category ? `<span class="badge">${escapeHtml(post.category)}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="post-content">${escapeHtml(post.content)}</div>
+            ${imagesHtml}
+
+            <div class="post-footer">
+              <button class="copy-btn" onclick="copyPostLink('${post.id}')">🔗 Copy Link</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ---------- Copy Link & Direct Hash Navigation ----------
+    function copyPostLink(postId) {
+      const url = `${window.location.origin}${window.location.pathname}#${postId}`;
+      navigator.clipboard.writeText(url).then(() => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    }
+
+    function handleHashNavigation() {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (target) {
+        switchView("updates");
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.add("highlight");
+          setTimeout(() => target.classList.remove("highlight"), 2500);
+        }, 150);
+      }
+    }
+
+    // ---------- Lightbox ----------
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    // Initialize
+    loadPosts();
+  </script>
+</body>
+</html>
