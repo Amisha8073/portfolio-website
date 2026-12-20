@@ -36,9 +36,10 @@
     "id": "abcd-001",
     "date": "2026-12-20T18:38:00",
     "pinned": false,
-    "category": "Learning",
+    "category": "Achievement",
     "images": [
-      "assets/posts/hr-02.jpg"
+      "assets/posts/infrastructure-post.jpg"
     ]
   }
+  
 ]
