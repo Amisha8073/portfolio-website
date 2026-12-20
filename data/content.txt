@@ -1,7 +1,7 @@
 # Lines starting with # are ignored. Use \n for new paragraphs.
 
-abcd-001: This is the new content of my post. I am constantly learning new technology.
 post-004: Thrilled to share that I completed my HR Analytics certification!\nConnecting data-driven insights with real people strategies is what excites me most about this field.
 post-003: Had an incredible time attending the HR Business Partnering conclave at SCMHRD, Pune.\nHere are a few snapshots from the panel discussion on building resilient, people-first workplaces!
 post-002: Reflecting on my internship at Stravence Consulting: clean reporting and clear performance metrics make all the difference when leadership has to make tough talent decisions.
 post-001: Started exploring workforce planning models and attrition prediction basics this week. Bringing my Information Science Engineering background into HR feels like the best of both worlds.
+abcd-001: This is the new content of my post. I am constantly learning new technology.
