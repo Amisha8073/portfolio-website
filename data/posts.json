@@ -7,6 +7,15 @@
     "images": [
       "assets/posts/infrastructure-post.jpg"
     ]
+  },
+  {
+    "id": "abcd-002",
+    "date": "2026-12-21T22:27:00",
+    "pinned": true,
+    "category": "Achievement",
+    "images": [
+      "assets/posts/SCOPE_2026.png"
+    ]
   }
   
 ]
