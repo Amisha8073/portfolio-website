@@ -1,14 +1,5 @@
 # Lines starting with # are ignored. Use \n for new paragraphs.
 
-abcd-001: Publication – InfraBlog, SCMHRD Published Author – InfraInsights (October Edition, Volume 1)
+abcd-001: Publication – InfraBlog, SCMHRD Published Author – InfraInsights (October Edition, Volume 1)\nContributed an article titled “Water Infrastructure: Maintaining Them” to InfraBlog, featured in the InfraInsights newsletter by SCMHRD's Infrastructure Management Committee.\nExplored key aspects of water infrastructure maintenance, digital monitoring, water quality and sustainability.
 
-Contributed an article titled “Water Infrastructure: Maintaining Them” to InfraBlog, featured in the InfraInsights newsletter by SCMHRD's Infrastructure Management Committee.
-
-Explored key aspects of water infrastructure maintenance, digital monitoring, water quality and sustainability.
-
-abcd-002: Committee Involvement – SCOPE Committee 
-Junior SCOPEian – SCOPE Committee, SCMHRD (2026–28)
-
-Selected as a Junior SCOPEian at SCMHRD, contributing to corporate engagement and institutional initiatives.
-
-An opportunity to develop professional communication, stakeholder management, teamwork and corporate relationship-building skills.
+abcd-002: Committee Involvement – SCOPE Committee\nJunior SCOPEian – SCOPE Committee, SCMHRD (2026–28)\nSelected as a Junior SCOPEian at SCMHRD, contributing to corporate engagement and institutional initiatives.\nAn opportunity to develop professional communication, stakeholder management, teamwork and corporate relationship-building skills.
