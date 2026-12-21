@@ -620,13 +620,13 @@
 
           <div class="hero-actions">
             <button class="btn-primary" onclick="switchView('updates')">View Updates & Achievements</button>
-            <a class="btn-secondary" href="https://www.linkedin.com/in/amisha-gupta-hr/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+            <a class="btn-secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a>
           </div>
         </div>
 
         <div class="hero-image-wrap">
           <img
-            src="assets/profile.png"
+            src="assets/profile.jpeg"
             alt="Amisha Gupta"
             class="hero-image"
             onerror="this.src='https://via.placeholder.com/300x375?text=Amisha+Gupta'"
@@ -698,8 +698,7 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
 
-      document.getElementById(`${viewName}-view`).classList.add("active");
-      document.getElementById(`nav-${viewName}`).classList.add("active");
+      document.getElementById(`${viewName}-view`).classList.add("active"); document.getElementById(`nav-${viewName}`).classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -801,19 +800,7 @@
         const end = new Date(w.ws);
         end.setDate(end.getDate() + 6);
         const label = `${w.ws.toLocaleDateString("en-IN", { month: "short", day: "numeric" })} - ${end.toLocaleDateString("en-IN", { month: "short", day: "numeric" })}: ${w.count} post${w.count === 1 ? "" : "s"}`;
-        return `<div class="streak-cell" data-level="${level}" title="${label}"></div>`;
-      }).join("");
-
-      // Calculate current weekly streak (starting from this week; if empty, check last week)
-      let streak = 0;
-      let startIdx = weeks.length - 1;
-      if (weeks[startIdx].count === 0) startIdx--;
-      for (let i = startIdx; i >= 0; i--) {
-        if (weeks[i].count > 0) streak++;
-        else break;
-      }
-
-      counter.textContent = `🔥 ${streak}-week streak`;
+        return `<div class="streak-cell" data-level="${level}" title="${label}"></div>`; }).join("");  // Calculate current weekly streak (starting from this week; if empty, check last week) let streak = 0; let startIdx = weeks.length - 1; if (weeks[startIdx].count === 0) startIdx--; for (let i = startIdx; i >= 0; i--) { if (weeks[i].count > 0) streak++; else break; }  counter.textContent = `🔥 ${streak}-week streak`;
       totalLabel.textContent = `${allPosts.length} total update${allPosts.length === 1 ? "" : "s"}`;
     }
 
@@ -891,7 +878,7 @@
             <div class="post-header">
               <div class="post-author">
                 <img
-                  src="assets/profile.png"
+                  src="assets/profile.jpeg"
                   alt="Amisha Gupta"
                   class="post-avatar"
                   onerror="this.src='https://via.placeholder.com/44?text=AG'"
@@ -900,60 +887,3 @@
                   <div class="author-name">Amisha Gupta</div>
                   <div class="post-meta">MBA HRM @ SCMHRD · ${formatDate(post.date)}</div>
                 </div>
-              </div>
-              <div class="post-badges">
-                ${post.pinned ? `<span class="badge badge-pinned">📌 Pinned</span>` : ""}
-                ${post.category ? `<span class="badge">${escapeHtml(post.category)}</span>` : ""}
-              </div>
-            </div>
-
-            <div class="post-content">${escapeHtml(post.content)}</div>
-            ${imagesHtml}
-
-            <div class="post-footer">
-              <button class="copy-btn" onclick="copyPostLink('${post.id}')">🔗 Copy Link</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    // ---------- Copy Link & Direct Hash Navigation ----------
-    function copyPostLink(postId) {
-      const url = `${window.location.origin}${window.location.pathname}#${postId}`;
-      navigator.clipboard.writeText(url).then(() => {
-        const toast = document.getElementById("toast");
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2200);
-      });
-    }
-
-    function handleHashNavigation() {
-      const hash = window.location.hash.replace("#", "");
-      if (!hash) return;
-      const target = document.getElementById(hash);
-      if (target) {
-        switchView("updates");
-        setTimeout(() => {
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
-          target.classList.add("highlight");
-          setTimeout(() => target.classList.remove("highlight"), 2500);
-        }, 150);
-      }
-    }
-
-    // ---------- Lightbox ----------
-    function openLightbox(src) {
-      document.getElementById("lightbox-img").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    // Initialize
-    loadPosts();
-  </script>
-</body>
-</html>
